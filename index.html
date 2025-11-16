@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ro">
+    <head>
+        <link rel="icon" type="img/png" href="/image_usarb/usarb_icon.png">
+        <title>Orar USARB</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+      <section class="schedule-container">
+        <div class="left-panel">
+            <div class="info-box">
+                <h4>Orarul Cursurilor</h4>
+
+                <div class="view-controls">
+                    <button id="groupView">Grupe</button>
+                    <button id="facultyView">Profesori</button>
+                    <button id="roomView">Aule</button>
+                </div> 
+
+            </div> 
+
+        <div class="student-toggle-area">
+            <span class="student-mode-label">Regim pentru student</span>
+            <label class="toggle-switch">
+                <input type ="checkbox">
+                <span class="toggle-slider"></span>
+            </label>
+        </div>
+            <div id="search-bar">
+            <span class="search-icon">
+                <svg width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                </svg>
+            </span>
+                <input type="search" id="SearchEntry" autocomplete="off" class="search-field">
+                <a icon="close" href="#" class="clear-search">
+                    <svg width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" data-svg="close">
+                    </svg>
+                </a>
+            </div>
+
+            <select id="dayPicker" class="dropdown-menu">
+                <option value="-1">Ziua</option>
+                <option value="0">Luni</option>
+                <option value="1">Marți</option>
+                <option value="2">Miercuri</option>
+                <option value="3">Joi</option>
+                <option value="4">Vineri</option>
+                <option value="5">Sâmbătă</option>
+                <option value="6">Duminică</option>
+            </select>
+
+            <select id="weekPicker" class="dropdown-menu">
+                <option value="-1">Săptămâna</option>
+                <option value="0">1 (01.09.2025 - 07.09.2025)</option>
+                <option value="1">2 (08.09.2025 - 14.09.2025)</option>
+                <option value="2">3 (15.09.2025 - 21.09.2025)</option>
+                <option value="3">4 (22.09.2025 - 28.09.2025)</option>
+                <option value="4">5 (29.09.2025 - 05.10.2025)</option>
+                <option value="5">6 (06.10.2025 - 12.10.2025)</option>
+                <option value="6">7 (13.10.2025 - 19.10.2025)</option>
+                <option value="7">8 (20.10.2025 - 26.10.2025)</option>
+                <option value="8">9 (27.10.2025 - 02.11.2025)</option>
+                <option value="9">10 (03.11.2025 - 09.11.2025)</option>
+                <option value="10">11 (10.11.2025 - 16.11.2025)</option>
+                <option value="11">12 (17.11.2025 - 23.11.2025)</option>
+                <option value="12">13 (24.11.2025 - 30.11.2025)</option>
+                <option value="13">14 (01.12.2025 - 07.12.2025)</option>
+                <option value="14">15 (08.12.2025 - 14.12.2025)</option>
+                <option value="15">16 (15.12.2025 - 21.12.2025)</option>
+                <option value="16">17 (22.12.2025 - 28.12.2025)</option>
+                <option value="17">18 (29.12.2025 - 04.01.2026)</option>
+                <option value="18">19 (05.01.2026 - 11.01.2026)</option>
+                <option value="19">20 (12.01.2026 - 18.01.2026)</option>
+                <option value="20">21 (19.01.2026 - 25.01.2026)</option>
+            </select>
+
+            <table id="dayOverviewTable" border="1" cellpadding="3" cellspacing="0">
+                <thead>
+                    <tr class="header-row">
+                        <th width="65"></th>
+                        <th width="40">1</th>
+                        <th width="40">2</th>
+                        <th width="40">3</th>
+                        <th width="40">4</th>
+                        <th width="40">5</th>
+                        <th width="40">6</th>
+                        <th width="40">7</th>
+                    </tr>
+                </thead>
+                    <tbody>
+                        <tr>
+                            <td class="day-cell">L</td>
+                            <td class="course-slot"></td>
+                            <td class="course-slot"></td>
+                            <td class="course-slot"></td>
+                            <td class="course-slot"></td>
+                            <td class="course-slot"></td>
+                            <td class="course-slot"></td>
+                            <td class="course-slot"></td>
+                        </tr>
+                        <tr>
+                            <td class="day-cell">Ma</td>
+                            <td class="course-slot"></td>
+                            <td class="course-slot"></td>
+                            <td class="course-slot"></td>
+                            <td class="course-slot"></td>
+                            <td class="course-slot"></td>
+                            <td class="course-slot"></td>
+                            <td class="course-slot"></td>
+                        </tr>
+                        <tr>
+                            <td class="day-cell">Mi</td>
+                            <td class="course-slot"></td>
+                            <td class="course-slot"></td>
+                            <td class="course-slot"></td>
+                            <td class="course-slot"></td>
+                            <td class="course-slot"></td>
+                            <td class="course-slot"></td>
+                            <td class="course-slot"></td>
+                        </tr>
+                        <tr>
+                            <td class="day-cell">J</td>
+                            <td class="course-slot"></td>
+                            <td class="course-slot"></td>
+                            <td class="course-slot"></td>
+                            <td class="course-slot"></td>
+                            <td class="course-slot"></td>
+                            <td class="course-slot"></td>
+                            <td class="course-slot"></td>
+                        </tr>
+                        <tr>
+                            <td class="day-cell">V</td>
+                            <td class="course-slot"></td>
+                            <td class="course-slot"></td>
+                            <td class="course-slot"></td>
+                            <td class="course-slot"></td>
+                            <td class="course-slot"></td>
+                            <td class="course-slot"></td>
+                            <td class="course-slot"></td>
+                        </tr>
+                        <tr>
+                            <td class="day-cell">S</td>
+                            <td class="course-slot"></td>
+                            <td class="course-slot"></td>
+                            <td class="course-slot"></td>
+                            <td class="course-slot"></td>
+                            <td class="course-slot"></td>
+                            <td class="course-slot"></td>
+                            <td class="course-slot"></td>
+                        </tr>
+                        <tr>
+                            <td class="day-cell">D</td>
+                            <td class="course-slot"></td>
+                            <td class="course-slot"></td>
+                            <td class="course-slot"></td>
+                            <td class="course-slot"></td>
+                            <td class="course-slot"></td>
+                            <td class="course-slot"></td>
+                            <td class="course-slot"></td>
+                        </tr>
+                    </tbody>
+            </table>
+
+            <div id="legendArea" class="uk-flex uk-flex-center uk-flex-wrap">
+                <p class="legend-text">P - Prelegere</p>
+                <p class="legend-text">S - Seminar</p>
+                <p class="legend-text">L - Laborator</p>
+                <p class="legend-text">PC - Proiect de Curs</p>
+                <p class="legend-text">EP - Evaluare periodică</p>
+                <p class="legend-text">C - Consultație</p>
+                <p class="legend-text">E - Examinare</p>
+                <p class="legend-text">R - Reexaminare</p>
+                <p class="legend-text">SP - Seminar prealabil</p>
+                <p class="legend-text">ST - Seminar de totalizare</p>
+            </div>
+            <div class="action-links">
+                <span class="download-schedule">
+                    <a href="#" uk-icon="file-pdf" id="pdfDownload" class="uk-link-reset uk-icon">
+                         Descarcă orar
+                </a>
+                </span>
+                <span class="exams-link">
+                    
+                    <a href="#" uk-icon="print" id="printExamsLink" class="uk-link-reset uk-icon">Examene
+                    </a>
+                </span>
+                <span class="planning-link">
+                    <a href="#" uk-icon="database" id="PlanningDocs" type="button" class="uk-link-reset uk-icon">Planificare
+                    </a>
+                </span>
+            </div>
+                <div uk-alert="uk-alert" class="system-message success-alert">Serviciul este inactiv între ore 23:00 și 3:00</div>
+        </div>
+
+        <div class="right-panel">
+            <img src="/image_usarb/logo_usarb.png" class="university-logo">
+            <h4 class="university-name">Universitatea de Stat "Alecu Russo" din Bălți</h4>
+            <table id="DailyScheduleTable" border="1" cellpadding="8" cellspacing="0">
+                <tbody>
+                    <tr>
+                        <td class="time-slot">08:00 <br> 09:30</td>
+                        <td class="schedule-entry">
+                        <div class="details-box" style="display: none;">
+                            <strong> </strong>
+                            <p class="no-margin"></p>
+                            <p class="no-margin"></p>
+                            <strong> </strong>
+                        </div>
+                    </td>
+                    </tr>
+                        <tr>
+                        <td class="time-slot">09:45 <br> 11:15</td>
+                        <td class="schedule-entry">
+                        <div class="details-box" style="display: none;"> 
+                            <strong> </strong>
+                            <p class="no-margin"></p>
+                            <p class="no-margin"></p>
+                            <strong> </strong>
+                        </div>
+                    </td>
+                    </tr>
+                    <tr>
+                        <td class="time-slot">11:30 <br> 13:00</td>
+                        <td class="schedule-entry">
+                        <div class="details-box" style="display: none;"> 
+                            <strong> </strong>
+                            <p class="no-margin"></p>
+                            <p class="no-margin"></p>
+                            <strong> </strong>
+                        </div>
+                    </td>
+                    </tr>
+                        <tr>
+                        <td class="time-slot">13:00 <br> 14:45</td>
+                        <td class="schedule-entry">
+                        <div class="details-box" style="display: none;"> 
+                            <strong> </strong>
+                            <p class="no-margin"></p>
+                            <p class="no-margin"></p>
+                            <strong> </strong>
+                        </div>
+                    </td>
+                    </tr>
+                    <tr>
+                        <td class="time-slot">15:00 <br> 16:30</td>
+                        <td class="schedule-entry">
+                        <div class="details-box" style="display: none;"> 
+                            <strong> </strong>
+                            <p class="no-margin"></p>
+                            <p class="no-margin"></p>
+                            <strong> </strong>
+                        </div>
+                    </td>
+                    </tr>
+                    <tr>
+                        <td class="time-slot">16:45 <br> 18:15</td>
+                        <td class="schedule-entry">
+                        <div class="details-box" style="display: none;"> 
+                            <strong> </strong>
+                            <p class="no-margin"></p>
+                            <p class="no-margin"></p>
+                            <strong> </strong>
+                        </div>
+                    </td>
+                    </tr>
+                    <tr>
+                        <td class="time-slot">18:30 <br> 20:00</td>
+                        <td class="schedule-entry">
+                        <div class="details-box" style="display: none;"> 
+                            <strong> </strong>
+                            <p class="no-margin"></p>
+                            <p class="no-margin"></p>
+                            <strong> </strong>
+                        </div>
+                    </td>
+                    </tr>
+            </table>
+        </div>
+    </section>
+    </body>
+</html>

@@ -1,0 +1,278 @@
+body {
+    background-image: url(/image_usarb/background_usarb);
+    background-attachment: fixed;
+    background-size: cover;
+    background-repeat: no-repeat;
+    font-family: 'Times New Roman', Times, serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.schedule-container {
+    display: flex;
+    position: relative;
+    flex-direction: row;
+    margin-top: 20px;
+    gap: 30px;
+    width: 100%;
+    max-width: 1300px;
+    padding: 0 15px;
+    box-sizing: border-box;
+}
+
+.right-panel {
+    position: relative;
+    margin-left: 100px;
+    width: 100%;
+}
+
+.left-panel {
+    display: block;
+    position: relative;
+    max-width: 500px;
+    width: 100%;
+}
+
+.info-box {
+    display: block;
+    position: relative;
+    padding: 0.1px 15px;
+    margin-bottom: 20px;
+    height: auto;
+}
+
+.info-box h4 {
+    background: #f8f8f8;
+    padding: 15px 15px;
+    color: #666;
+    font-size: 20px;
+    font-weight: 900;
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+.view-controls {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: 100%;
+    margin-top: 5px;
+}
+
+.view-controls button {
+    background: #25975a;
+    border: none;
+    padding: 10px 30px;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    font-size: 20px;
+    color: #ffffff;
+    cursor: pointer; 
+    transition: background-color 0.3s, color 0.3s; 
+}
+
+.view-controls button:hover {
+    background: #ffffff;
+    color: black;
+    border: none;
+}
+
+.student-toggle-area {
+    display: flex;
+    margin-top: 20px;
+}
+
+.student-mode-label {
+    color: #fff;
+}
+
+.toggle-switch {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    font-weight: bold;
+    color: #fff;
+    font-size: 16px;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    width: 40px;
+    height: 20px;
+    background-color: #ccc;
+    position: relative;
+    transition: background-color 0.3s;
+}
+
+.toggle-slider::before {
+    content: "";
+    position: absolute;
+    width: 16px;
+    cursor: pointer;
+    height: 16px;
+    left: 2px;
+    top: 2px;
+    background-color: #fff;
+    transition: transform 0.3s;
+}
+
+.toggle-switch input:checked+.toggle-slider {
+    background-color: #25975a;
+}
+
+.toggle-switch input:checked+.toggle-slider::before {
+    transform: translateX(20px);
+}
+
+#search-bar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    box-sizing: border-box;
+    background: #fff;
+    border: none;
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+#SearchEntry {
+    flex: 1;
+    outline: none;
+    font-size: 16px;
+    border: none;
+    background: transparent;
+}
+
+.dropdown-menu {
+    font-family: Arial, sans-serif;
+    display: block;
+    padding: 8px 12px;
+    margin-bottom: 15px;
+    width: 100%;
+    font-size: 16px;
+}
+
+td.course-slot {
+    background-color: rgb(255, 255, 255);
+    color: black;
+}
+
+td.course-slot:hover {
+    border: #edfbf6;
+}
+
+#legendArea {
+    display: flex;
+    justify-content: center;
+    line-height: 0px;
+    margin-left: 50px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    font-weight: 400; 
+    max-width: 300px;
+    gap: 10px;
+    color: #fff;
+}
+
+.system-message {
+    position: relative;
+    background: #edfbf6;
+    color: #25975a;
+    margin-top: 20px;
+    padding: 15px 29px 15px 15px;
+}
+
+
+.action-links {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 5px;
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+.action-links a {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 15px;
+    gap: 10px;
+}
+
+.btn-download {
+    background-color: #25975a;
+}
+.btn-exams {
+    background-color: #f0506e;
+}
+.btn-planning {
+    background-color: #7b4669;
+}
+
+
+.right-panel img {
+    display: block;
+    position: relative;
+    margin-left: auto;
+    margin-right: auto;
+    width: 130px;
+    height: 97px;
+}
+
+.right-panel .university-name {
+    position: relative;
+    font-size: 18px;
+    max-width: 100%;
+    text-transform: uppercase;
+    color: #fff;
+    text-align: center;
+}
+
+#DailyScheduleTable {
+    width: 100%;
+    background-color: rgb(255, 255, 255);
+}
+
+.time-slot {
+    font-family: Arial, sans-serif;
+    background-color: #25975a;
+    color: white;
+    text-align: center;
+    width: 20%;
+    height: 30px;
+    padding: 16px 12px;
+    vertical-align: middle;
+    font-size: 14px;
+}
+
+#DailyScheduleTable tr:hover {
+    background-color: #fdffb8;
+}
+
+.header-row {
+    background-color: #25975a;
+    color: white;
+}
+
+.day-cell {
+    background-color: #25975a;
+    color: white;
+}
+
+.legend-text {
+    color: #fff;
+}
